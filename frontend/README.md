@@ -1,5 +1,10 @@
 # Arth Niyojan — Frontend
 
+[← Project README](../README.md)
+
+**Arth Niyojan** (this app) manages **personal finance**. Company finance will
+be handled by a separate app, **Arth Prabandhan**.
+
 React 19 + TypeScript + Vite application.
 
 ## Getting started
@@ -11,7 +16,7 @@ cp .env.example .env
 npm run dev            # http://localhost:5177
 ```
 
-The dev server proxies `/api` and `/uploads` to `VITE_API_URL` (default `http://localhost:5100`).
+The dev server proxies `/api` and `/uploads` to `VITE_API_URL` (default `http://localhost:5100`). Start the [backend](../backend/README.md) to serve them.
 
 ## Scripts
 
