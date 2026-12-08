@@ -8,7 +8,7 @@ React 19 + TypeScript + Vite application.
 nvm use
 npm install
 cp .env.example .env
-npm run dev            # http://localhost:5173
+npm run dev            # http://localhost:5177
 ```
 
 The dev server proxies `/api` and `/uploads` to `VITE_API_URL` (default `http://localhost:5100`).

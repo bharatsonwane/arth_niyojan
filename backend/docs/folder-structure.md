@@ -8,7 +8,7 @@ backend/
 │   ├── main.py                 # Creates the app and adds middleware
 │   ├── api/
 │   │   ├── router.py           # Mounts every route module under /api
-│   │   ├── dependencies.py     # Shared dependencies: DB session, current user (planned)
+│   │   ├── dependencies.py     # Shared dependencies: database connection
 │   │   └── routes/
 │   │       └── health.py       # One module per resource
 │   ├── core/
@@ -17,12 +17,11 @@ backend/
 │   ├── schemas/
 │   │   └── health.py           # Pydantic request and response models
 │   ├── services/               # Business rules and calculations (planned)
-│   ├── repositories/           # Database queries (planned)
-│   ├── models/                 # Database table models (planned)
-│   └── db/                     # Engine, session and base model (planned)
-├── migrations/                 # Database migrations (planned)
+│   ├── repositories/           # SQL queries (planned)
+│   └── database/               # Connections, migrations, seeds (see database.md)
 ├── tests/
 │   └── test_health.py
+├── infra/                      # Tooling outside the app (see infra/README.md)
 ├── docs/                       # Project documentation
 ├── requirements.txt            # Runtime packages
 ├── requirements-dev.txt        # Test and lint packages
@@ -36,15 +35,14 @@ backend/
 A request passes through these in order:
 
 ```
-routes  →  services  →  repositories  →  models
+routes  →  services  →  repositories  →  database
 ```
 
 | Layer           | Does                                              | Does not                  |
 | --------------- | ------------------------------------------------- | ------------------------- |
 | `api/routes/`   | Read the request, call a service, return a schema | Hold business rules or queries |
 | `services/`     | Apply business rules and calculations             | Know about HTTP           |
-| `repositories/` | Read and write the database                       | Decide business rules     |
-| `models/`       | Define tables                                     | Appear in API responses   |
+| `repositories/` | Run SQL against the database                      | Decide business rules     |
 
 - `schemas/` defines what goes in and out of the API.
 - `core/` holds app-wide code that doesn't belong to one resource.
@@ -60,7 +58,6 @@ Files and folders use `snake_case`. Name every file after its resource. For a re
 | `app/schemas/goal.py`                 | `GoalCreate`, `GoalUpdate`, `GoalResponse`      |
 | `app/services/goal_service.py`        | Business functions                              |
 | `app/repositories/goal_repository.py` | Query functions                                 |
-| `app/models/goal.py`                  | `Goal`                                          |
 | `tests/test_goals.py`                 | Tests for the resource                          |
 
 URL paths are plural and lowercase, with hyphens between words: `/api/goals`, `/api/expense-categories`.
@@ -68,7 +65,7 @@ URL paths are plural and lowercase, with hyphens between words: `/api/goals`, `/
 ## Adding a resource
 
 1. Define the schemas in `app/schemas/`.
-2. Add the model and a migration, if it stores data.
+2. Add a migration, if it stores data. See [database.md](./database.md).
 3. Add the repository and service, if needed.
 4. Add the routes in `app/api/routes/`.
 5. Register the router in `app/api/router.py`:

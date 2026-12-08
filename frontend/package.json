@@ -10,8 +10,8 @@
   "scripts": {
     "dev": "vite",
     "kill:port": "node -e \"process.platform==='win32'?require('child_process').execSync('npm run kill:port:win',{stdio:'inherit'}):require('child_process').execSync('npm run kill:port:unix',{stdio:'inherit'})\"",
-    "kill:port:unix": "kill -9 $(lsof -t -i:5173)",
-    "kill:port:win": "powershell -NoProfile -Command \"$ids = (Get-NetTCPConnection -LocalPort 5173 -State Listen -ErrorAction SilentlyContinue).OwningProcess | Select-Object -Unique; if ($ids) { Stop-Process -Id $ids -Force }\"",
+    "kill:port:unix": "kill -9 $(lsof -t -i:5177)",
+    "kill:port:win": "powershell -NoProfile -Command \"$ids = (Get-NetTCPConnection -LocalPort 5177 -State Listen -ErrorAction SilentlyContinue).OwningProcess | Select-Object -Unique; if ($ids) { Stop-Process -Id $ids -Force }\"",
     "docker:localdev": "docker compose --profile localdev up",
     "docker:prod": "docker compose --profile prod up -d --build",
     "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",

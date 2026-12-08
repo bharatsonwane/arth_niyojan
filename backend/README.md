@@ -15,6 +15,10 @@ uvicorn app.main:app --reload --port 5100
 - API docs: http://localhost:5100/api/docs
 - Health check: http://localhost:5100/api/health
 
+## Database
+
+See [docs/database.md](./docs/database.md).
+
 ## Checks
 
 ```bash

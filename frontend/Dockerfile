@@ -15,7 +15,7 @@ ENV HOST=0.0.0.0
 # We pass VITE_API_URL so the proxy knows how to reach the backend from inside Docker
 ENV VITE_API_URL=http://host.docker.internal:5100
 
-EXPOSE 5173
+EXPOSE 5177
 CMD ["npm", "run", "dev", "--", "--host"]
 
 # Stage 4: Builder

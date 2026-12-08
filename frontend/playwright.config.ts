@@ -12,7 +12,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: "list",
   use: {
-    baseURL: "http://localhost:5173",
+    baseURL: "http://localhost:5177",
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
@@ -24,8 +24,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run dev -- --host localhost --port 5173",
-    url: "http://localhost:5173",
+    command: "npm run dev -- --host localhost --port 5177",
+    url: "http://localhost:5177",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

@@ -7,7 +7,7 @@ services:
       target: localdev
     container_name: arth-niyojan-frontend-localdev
     ports:
-      - "5173:5173"
+      - "5177:5177"
     volumes:
       - .:/app
       - /app/node_modules

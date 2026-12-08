@@ -8,3 +8,7 @@ line-length = 88
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# One lookup per line reads better than a wrapped dict
+"app/database/migrations/**/*_seed_lookups.py" = ["E501"]
