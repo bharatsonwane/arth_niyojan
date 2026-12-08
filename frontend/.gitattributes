@@ -1,0 +1,169 @@
+###############################################################################
+# Git Attributes
+#
+# Purpose
+# -------
+# Ensure deterministic file contents across Windows, Linux and macOS by
+# normalizing text files to LF while preserving binary files exactly as-is.
+#
+# This repository contains database migration files whose MD5 hashes are
+# recorded in <schema>.migrations and verified during deployment. Even a
+# CRLF ↔ LF change alters the hash, so line ending consistency is critical.
+###############################################################################
+
+###############################################################################
+# Global defaults
+###############################################################################
+
+# Normalize all text files to LF in both the repository and working tree.
+# This overrides developers' local core.autocrlf settings for this repository.
+* text=auto eol=lf
+
+###############################################################################
+# Source code
+###############################################################################
+
+*.js          text eol=lf
+*.mjs         text eol=lf
+*.cjs         text eol=lf
+*.ts          text eol=lf
+*.tsx         text eol=lf
+*.jsx         text eol=lf
+
+*.json        text eol=lf
+*.jsonc       text eol=lf
+
+*.yml         text eol=lf
+*.yaml        text eol=lf
+
+*.xml         text eol=lf
+
+*.sql         text eol=lf
+
+*.css         text eol=lf
+*.scss        text eol=lf
+*.sass        text eol=lf
+*.less        text eol=lf
+
+*.html        text eol=lf
+*.htm         text eol=lf
+
+###############################################################################
+# Documentation
+###############################################################################
+
+*.md          text eol=lf
+*.mdx         text eol=lf
+*.txt         text eol=lf
+*.csv         text eol=lf
+
+# Draw.io diagrams are XML text files.
+*.drawio      text eol=lf
+
+###############################################################################
+# Shell / DevOps
+###############################################################################
+
+*.sh          text eol=lf
+*.bash        text eol=lf
+*.zsh         text eol=lf
+*.env         text eol=lf
+*.properties  text eol=lf
+Dockerfile    text eol=lf
+*.dockerfile  text eol=lf
+
+###############################################################################
+# Windows scripts
+###############################################################################
+
+# Keep batch scripts in Windows format.
+*.bat         text eol=crlf
+*.cmd         text eol=crlf
+*.ps1         text eol=crlf
+
+###############################################################################
+# Images
+###############################################################################
+
+*.png         binary
+*.jpg         binary
+*.jpeg        binary
+*.gif         binary
+*.bmp         binary
+*.ico         binary
+*.webp        binary
+*.avif        binary
+
+# SVG is XML and benefits from diffs.
+*.svg         text eol=lf
+
+###############################################################################
+# Office Documents
+###############################################################################
+
+*.pdf         binary
+
+*.doc         binary
+*.docx        binary
+
+*.xls         binary
+*.xlsx        binary
+*.xlsm        binary
+
+*.ppt         binary
+*.pptx        binary
+
+###############################################################################
+# Archives
+###############################################################################
+
+*.zip         binary
+*.7z          binary
+*.rar         binary
+*.tar         binary
+*.gz          binary
+*.tgz         binary
+*.bz2         binary
+*.xz          binary
+
+###############################################################################
+# Fonts
+###############################################################################
+
+*.ttf         binary
+*.otf         binary
+*.woff        binary
+*.woff2       binary
+
+###############################################################################
+# Media
+###############################################################################
+
+*.mp3         binary
+*.wav         binary
+*.ogg         binary
+
+*.mp4         binary
+*.mov         binary
+*.avi         binary
+*.mkv         binary
+*.webm        binary
+
+###############################################################################
+# Certificates / Cryptographic files
+###############################################################################
+
+*.pem         text eol=lf
+*.crt         text eol=lf
+*.cer         text eol=lf
+
+*.pfx         binary
+*.p12         binary
+*.key         text eol=lf
+
+###############################################################################
+# Database dumps
+###############################################################################
+
+*.dump        binary
+*.backup      binary
