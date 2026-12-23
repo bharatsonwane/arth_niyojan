@@ -1,0 +1,47 @@
+{
+  "name": "arth-niyojan-node-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Main Node.js API for Arth Niyojan",
+  "main": "dist/server.js",
+  "scripts": {
+    "start": "node --enable-source-maps dist/server.js",
+    "kill:port": "node -e \"process.platform==='win32'?require('child_process').execSync('npm run kill:port:win',{stdio:'inherit'}):require('child_process').execSync('npm run kill:port:unix',{stdio:'inherit'})\"",
+    "kill:port:unix": "kill -9 $(lsof -t -i:5100)",
+    "kill:port:win": "powershell -NoProfile -Command \"$ids = (Get-NetTCPConnection -LocalPort 5100 -State Listen -ErrorAction SilentlyContinue).OwningProcess | Select-Object -Unique; if ($ids) { Stop-Process -Id $ids -Force }\"",
+    "dev": "nodemon --exec \"node --inspect=0.0.0.0:9230 -r ts-node/register -r tsconfig-paths/register\" src/server.ts",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run check && npm run clean && tsc && tsc-alias",
+    "lint:tsc": "tsc --noEmit --pretty",
+    "lint:eslint": "eslint \"src/**/*.ts\" --color --format codeframe",
+    "lint": "npm run lint:tsc && npm run lint:eslint",
+    "format:check": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "check": "npm run lint && npm run format:check"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.1",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.6.0",
+    "@typescript-eslint/eslint-plugin": "^8.58.1",
+    "@typescript-eslint/parser": "^8.58.1",
+    "eslint": "^9.39.5",
+    "eslint-formatter-codeframe": "^7.32.2",
+    "nodemon": "^3.1.14",
+    "prettier": "^3.8.2",
+    "ts-node": "^10.9.2",
+    "tsc-alias": "^1.8.16",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.9.3"
+  }
+}

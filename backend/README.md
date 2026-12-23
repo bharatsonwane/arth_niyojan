@@ -2,47 +2,53 @@
 
 [← Project README](../README.md)
 
-**Arth Niyojan** (this app) manages **personal finance**. Company finance will
-be handled by a separate app, **Arth Prabandhan**.
+The backend applications of Arth Niyojan, one per folder in `apps/`.
 
-FastAPI application. Requires Python 3.14 and PostgreSQL 14 or later.
+## Repository structure
 
-## Getting started
-
-Run these from `backend/`.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements-dev.txt
-cp .env.example .env
+```text
+backend/
+├── apps/
+│   ├── node_api/          Node.js API: src/, public/, package.json, Dockerfile
+│   └── python_api/        FastAPI service: app/, tests/, Dockerfile
+├── docs/                  documentation
+├── infra/                 scripts and infrastructure tools
+└── docker-compose.yml     local and production containers
 ```
 
-In `.env`, set `DB_USER`, `DB_PASSWORD` and `SEED_ADMIN_PASSWORD`. The database
-user must be a superuser. Then create the database and start the API:
+## Apps
+
+Each app has its own README with setup and commands.
+
+| App | What it is | Port |
+| --- | --- | --- |
+| [node_api](./apps/node_api/README.md) | Node.js (TypeScript) API used by the frontend | 5100 |
+| [python_api](./apps/python_api/README.md) | FastAPI service; owns migrations and seeds for now | 8000 |
+
+To run the apps in containers, create each app's `.env` first, then run from this folder:
 
 ```bash
-createdb arth_niyojan
-python -m app.database.management.db_migrate
-python -m app.database.seed.main_seed
-python -m app.database.seed.tenant_seed
-uvicorn app.main:app --reload --port 5100
+docker compose --profile localdev up --build
 ```
 
-- API docs: http://localhost:5100/api/docs
-- Health check: http://localhost:5100/api/health
-- Database check: http://localhost:5100/api/health/db
+### Adding an app
 
-## Checks
+1. Create `apps/<app_name>/`, using `snake_case` for the folder name.
+2. Give it its own dependency file, `Dockerfile`, `.dockerignore`, `.env.sample`
+   and `README.md`. Never commit `.env`.
+3. Add a health check endpoint.
+4. Add the app to `docker-compose.yml`, on a port no other app uses.
+5. Add the app to the Apps table above and to the structure tree.
 
-```bash
-pytest
-ruff check .
-ruff format --check .
-```
+### Rules
+
+- An app does not import code from another app. Apps talk over HTTP.
+- `python_api` currently owns the database schema and runs migrations. Move that
+  to `node_api` when the Node API takes over persistence.
 
 ## Documentation
 
-- [Folder structure](./docs/folder-structure.md)
-- [Database and migrations](./docs/database.md)
+- [Folder structure](./docs/architecture/folder-structure.md)
+- [Database and migrations](./docs/architecture/database.md)
+- [Getting started](./docs/guides/getting-started.md)
 - [Infra tooling](./infra/README.md)

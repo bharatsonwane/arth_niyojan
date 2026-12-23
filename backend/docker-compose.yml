@@ -1,0 +1,60 @@
+services:
+  api-localdev:
+    profiles: ["localdev"]
+    build:
+      context: ./apps/node_api
+      dockerfile: Dockerfile
+      target: localdev
+    container_name: arth-niyojan-node-api-localdev
+    ports:
+      - "5100:5100"
+      - "9230:9230"
+    volumes:
+      - ./apps/node_api:/app
+      - /app/node_modules
+    env_file:
+      - ./apps/node_api/.env
+    environment:
+      - NODE_ENV=dev
+
+  api-prod:
+    profiles: ["prod"]
+    build:
+      context: ./apps/node_api
+      dockerfile: Dockerfile
+      target: prod
+    container_name: arth-niyojan-node-api-prod
+    ports:
+      - "5100:5100"
+    env_file:
+      - ./apps/node_api/.env
+    environment:
+      - NODE_ENV=prod
+    restart: always
+
+  api-python-localdev:
+    profiles: ["localdev"]
+    build:
+      context: ./apps/python_api
+      target: localdev
+    container_name: arth-niyojan-python-api-localdev
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./apps/python_api:/app
+    env_file:
+      - path: ./apps/python_api/.env
+        required: false
+
+  api-python-prod:
+    profiles: ["prod"]
+    build:
+      context: ./apps/python_api
+      target: prod
+    container_name: arth-niyojan-python-api-prod
+    env_file:
+      - path: ./apps/python_api/.env
+        required: false
+    environment:
+      - APP_ENV=prod
+    restart: always

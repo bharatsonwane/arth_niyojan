@@ -1,0 +1,40 @@
+[project]
+name = "arth-niyojan-python-api"
+version = "0.1.0"
+description = "FastAPI service for Arth Niyojan."
+requires-python = ">=3.14"
+dependencies = [
+  "bcrypt==5.1.0",
+  "fastapi==0.165.2",
+  "psycopg[binary,pool]==3.3.10",
+  "pydantic-settings==2.16.4",
+  "pymongo==4.20.2",
+  "uvicorn[standard]==0.56.0",
+]
+
+# Tools for tests and linting. `uv sync` installs them; the production image skips them.
+[dependency-groups]
+dev = [
+  "httpx2==2.18.1",
+  "pytest==9.2.0",
+  "ruff==0.17.6",
+]
+
+[tool.uv]
+# An app that is run, not a package that is built and published.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# One lookup per line reads better than a wrapped dict
+"app/database/migrations/**/*_seed_lookups.py" = ["E501"]

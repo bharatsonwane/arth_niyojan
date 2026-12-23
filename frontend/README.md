@@ -16,7 +16,7 @@ cp .env.example .env
 npm run dev            # http://localhost:5177
 ```
 
-The dev server proxies `/api` and `/uploads` to `VITE_API_URL` (default `http://localhost:5100`). Start the [backend](../backend/README.md) to serve them.
+The dev server proxies `/api` and `/uploads` to `VITE_API_URL` (default `http://localhost:5100`). Start [node_api](../backend/apps/node_api/README.md) to serve them.
 
 ## Scripts
 
